@@ -1,13 +1,14 @@
 <?php
+
 /**
  * This is the Rdo ORM implementation of the Sesha Driver.
  *
  * Required values for $params:<pre>
  *      'db'       The Horde_Db adapter
  *
- * Copyright 2003-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Horde LLC (http://www.horde.org/)
  * Based on the original Sql driver
- * Copyright 2004-2007 Andrew Coleman <mercury@appisolutions.net>
+ * Copyright 2004-2026 Andrew Coleman <mercury@appisolutions.net>
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -37,7 +38,7 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      *
      * @param array $params  Hash containing the connection parameters.
      */
-    public function __construct($params = array())
+    public function __construct($params = [])
     {
         $this->_db = $params['db'];
         $this->_mappers = new Horde_Rdo_Factory($this->_db);
@@ -123,17 +124,16 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      *                               all categories are returned
      * @return array  The list of matching categories
      */
-    public function getCategories($stock_id = null, array $category_ids = null)
+    public function getCategories($stock_id = null, ?array $category_ids = null)
     {
         $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
-        if ((int)$stock_id > 0) {
+        if ((int) $stock_id > 0) {
             $sm = $this->_mappers->create('Sesha_Entity_StockMapper');
             $stock = $sm->findOne($stock_id);
             return $stock->categories;
         } elseif (is_int($category_ids)) {
             return $cm->find($category_ids);
-        }
-        elseif (is_array($category_ids)) {
+        } elseif (is_array($category_ids)) {
             $query = new Horde_Rdo_Query($cm);
             $query->addTest('category_id', 'IN', $category_ids);
             return $cm->find($query);
@@ -151,7 +151,7 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      * @return array  matching properties on success
      * @throws Sesha_Exception
      */
-    public function getProperties($property_ids = array())
+    public function getProperties($property_ids = [])
     {
         $pm = $this->_mappers->create('Sesha_Entity_PropertyMapper');
         if (empty($property_ids)) {
@@ -172,7 +172,7 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      */
     public function getProperty($property_id)
     {
-        $result = $this->getProperties(array($property_id));
+        $result = $this->getProperties([$property_id]);
         return array_shift($result);
     }
 
@@ -201,9 +201,10 @@ class Sesha_Driver_Rdo extends Sesha_Driver
     public function addCategory($info)
     {
         $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
-        if (array_key_exists('category_id', $info) &&
-            $info['category_id'] == null)
+        if (array_key_exists('category_id', $info)
+            && $info['category_id'] == null) {
             unset($info['category_id']);
+        }
         return $cm->create($info);
     }
 
@@ -223,7 +224,9 @@ class Sesha_Driver_Rdo extends Sesha_Driver
         } else {
             $category = $cm->findOne($category_id);
         }
-        if (empty($category)) throw new Sesha_Exception(sprintf(_('The category %d could not be found', $category_id)));
+        if (empty($category)) {
+            throw new Sesha_Exception(sprintf(_('The category %d could not be found', $category_id)));
+        }
         return $category->delete();
     }
 
@@ -241,7 +244,7 @@ class Sesha_Driver_Rdo extends Sesha_Driver
         if ($category instanceof Sesha_Inventory_Category) {
             $category = $category->category;
         }
-        return (boolean) $cm->findOne(array('category' => $category));
+        return (bool) $cm->findOne(['category' => $category]);
     }
 
     /**
@@ -255,7 +258,9 @@ class Sesha_Driver_Rdo extends Sesha_Driver
     {
         $pm = $this->_mappers->create('Sesha_Entity_PropertyMapper');
         $property = $pm->findOne($info['property_id']);
-        if (empty($property)) throw new Sesha_Exception(sprintf(_('The property %d could not be loaded', $info['property_id'])));
+        if (empty($property)) {
+            throw new Sesha_Exception(sprintf(_('The property %d could not be loaded', $info['property_id'])));
+        }
         $property->property = $info['property'];
         $property->datatype = $info['datatype'];
         $property->parameters = $info['parameters'];
@@ -296,7 +301,9 @@ class Sesha_Driver_Rdo extends Sesha_Driver
         } else {
             $property = $pm->findOne($property_id);
         }
-        if (empty($property)) throw new Sesha_Exception(sprintf(_('The property %d could not be found', $property_id)));
+        if (empty($property)) {
+            throw new Sesha_Exception(sprintf(_('The property %d could not be found', $property_id)));
+        }
         return $property->delete();
     }
 
@@ -308,9 +315,9 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      * @return mixed  An array of properties on success
      * @throws Sesha_Exception
      */
-    public function getPropertiesForCategories($categories = array())
+    public function getPropertiesForCategories($categories = [])
     {
-        $properties = array();
+        $properties = [];
         foreach ($categories as $category) {
             if (!($category instanceof Sesha_Entity_Category)) {
                 $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
@@ -331,7 +338,7 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      *
      * @throws Sesha_Exception
      */
-    public function setPropertiesForCategory($category_id, $properties = array())
+    public function setPropertiesForCategory($category_id, $properties = [])
     {
         $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
         if ($category_id instanceof Sesha_Entity_Category) {
@@ -422,14 +429,14 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      * @return integer  the number of categories removed
      * @throws Sesha_Exception
      */
-    public function clearPropertiesForStock($stock_id, $categories = array())
+    public function clearPropertiesForStock($stock_id, $categories = [])
     {
         if ($stock_id instanceof Sesha_Entity_Stock) {
             $stock_id = $stock_id->stock_id;
         }
 
         if (!is_array($categories)) {
-            $categories = array(0 => array('category_id' => $categories));
+            $categories = [0 => ['category_id' => $categories]];
         }
         /* Get list of properties for this set of categories. */
         try {
@@ -438,12 +445,13 @@ class Sesha_Driver_Rdo extends Sesha_Driver
             throw new Sesha_Exception($e);
         }
         $vm = $this->_mappers->create('Sesha_Entity_ValueMapper');
-        $query = Horde_Rdo_Query::create(array('stock_id' => $stock_id), $vm);
-        $query->addTest(array(
+        $query = Horde_Rdo_Query::create(['stock_id' => $stock_id], $vm);
+        $query->addTest(
+            [
                 'field' => 'property_id',
                 'test' => 'IN',
-                'value' => array_keys($properties)
-            )
+                'value' => array_keys($properties),
+            ]
         );
         $count = 0;
         foreach ($vm->find($query) as $value) {
@@ -461,16 +469,16 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      *
      * @throws Sesha_Exception
      */
-    public function updatePropertiesForStock($stock_id, $properties = array())
+    public function updatePropertiesForStock($stock_id, $properties = [])
     {
         if ($stock_id instanceof Sesha_Entity_Stock) {
             $stock_id = $stock_id->stock_id;
         }
         $vm = $this->_mappers->create('Sesha_Entity_ValueMapper');
         foreach ($properties as $property_id => $property_value) {
-            $value = $vm->findOne(array('stock_id' => $stock_id, 'property_id' => $property_id));
+            $value = $vm->findOne(['stock_id' => $stock_id, 'property_id' => $property_id]);
             if (!$value) {
-                $value = $vm->create(array('stock_id' => $stock_id, 'property_id' => $property_id));
+                $value = $vm->create(['stock_id' => $stock_id, 'property_id' => $property_id]);
             }
             $value->setDataValue($property_value);
             $value->save();
@@ -484,12 +492,12 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      * @param array $categories  The array of categories to change.
      *
      */
-    public function updateCategoriesForStock($stock_id, $categories = array())
+    public function updateCategoriesForStock($stock_id, $categories = [])
     {
         $sm = $this->_mappers->create('Sesha_Entity_StockMapper');
         $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
         if (!is_array($categories)) {
-            $categories = array($categories);
+            $categories = [$categories];
         }
         if (($stock_id instanceof Sesha_Entity_Stock)) {
             $stock = $stock_id;
@@ -517,7 +525,7 @@ class Sesha_Driver_Rdo extends Sesha_Driver
      *                  For the 'values' structure, value, value is a map of [values] and optional [property]}
      * @return array  List of Stock items
      */
-    public function findStock($filters = array())
+    public function findStock($filters = [])
     {
         $sm = $this->_mappers->create('Sesha_Entity_StockMapper');
         if (empty($filters)) {
@@ -527,79 +535,79 @@ class Sesha_Driver_Rdo extends Sesha_Driver
         $query->combineWith('OR');
         foreach ($filters as $filter) {
             switch ($filter['type']) {
-            case 'note':
-            case 'stock_name':
-            case 'stock_id':
-                $filter_values = is_array($filter['value'])
-                    ? $filter['value']
-                    : array($filter['value']);
-                $filter_test = empty($filter['test'])
-                    ? 'LIKE'
-                    : $filter['test'];
-                $filter_field = $filter['type'];
-                if ($filter_field == 'stock_id') {
-                    $filter_test = '=';
-                }
-                foreach ($filter_values as $filter_value) {
-                    if (strlen($filter_value)) {
-                        if ($filter_test == 'LIKE' && empty($filter['exact'])) {
-                            $filter_value = '%' . $filter_value . '%';
-                        }
-                        $query->addTest($filter_field, $filter_test, $filter_value);
+                case 'note':
+                case 'stock_name':
+                case 'stock_id':
+                    $filter_values = is_array($filter['value'])
+                        ? $filter['value']
+                        : [$filter['value']];
+                    $filter_test = empty($filter['test'])
+                        ? 'LIKE'
+                        : $filter['test'];
+                    $filter_field = $filter['type'];
+                    if ($filter_field == 'stock_id') {
+                        $filter_test = '=';
                     }
-                }
-                break;
+                    foreach ($filter_values as $filter_value) {
+                        if (strlen($filter_value)) {
+                            if ($filter_test == 'LIKE' && empty($filter['exact'])) {
+                                $filter_value = '%' . $filter_value . '%';
+                            }
+                            $query->addTest($filter_field, $filter_test, $filter_value);
+                        }
+                    }
+                    break;
 
-            case 'categories':
-                $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
-                $categories = is_array($filter['value']) ? $filter['value'] : array($filter['value']);
-                $items = array();
-                foreach ($categories as $category) {
-                    if ($category instanceof Sesha_Entity_Category) {
-                        $category_id = $category->category_id;
-                    } else {
-                        $category_id = $category;
-                        $category = $cm->findOne($category_id);
+                case 'categories':
+                    $cm = $this->_mappers->create('Sesha_Entity_CategoryMapper');
+                    $categories = is_array($filter['value']) ? $filter['value'] : [$filter['value']];
+                    $items = [];
+                    foreach ($categories as $category) {
+                        if ($category instanceof Sesha_Entity_Category) {
+                            $category_id = $category->category_id;
+                        } else {
+                            $category_id = $category;
+                            $category = $cm->findOne($category_id);
+                        }
+                        foreach ($category->stock as $item) {
+                            /* prevent duplicates when an item has several
+                             * categories */
+                            $items[$item->stock_id] = $item;
+                        }
                     }
-                    foreach ($category->stock as $item) {
-                        /* prevent duplicates when an item has several
-                         * categories */
-                        $items[$item->stock_id] = $item;
+                    if (count($filters == 1)) {
+                        return $items;
                     }
-                }
-                if (count($filters == 1)) {
-                    return $items;
-                }
-                $query->addTest('stock_id', $filter['test'] ? $filter['test'] : 'IN', array_keys($items));
-                break;
+                    $query->addTest('stock_id', $filter['test'] ? $filter['test'] : 'IN', array_keys($items));
+                    break;
 
-            case 'values':
-                $vm = $this->_mappers->create('Sesha_Entity_ValueMapper');
-                $items = array();
-                foreach ($filter['value'] as $propTest) {
-                    $values = is_array($propTest['values']) ? $propTest['values'] : array($propTest['values']);
-                    // Find all Value objects which match any of the $value[values]
-                    foreach ($values as $filter_value) {
-                        $valueQuery = new Horde_Rdo_Query($vm);
-                        if ($propTest['property']) {
-                            $valueQuery->addTest('property_id', '=', $propTest['property']);
-                        }
-                        if (empty($filter['exact'])) {
-                            $filter_value = '%' . $filter_value . '%';
-                        }
+                case 'values':
+                    $vm = $this->_mappers->create('Sesha_Entity_ValueMapper');
+                    $items = [];
+                    foreach ($filter['value'] as $propTest) {
+                        $values = is_array($propTest['values']) ? $propTest['values'] : [$propTest['values']];
+                        // Find all Value objects which match any of the $value[values]
+                        foreach ($values as $filter_value) {
+                            $valueQuery = new Horde_Rdo_Query($vm);
+                            if ($propTest['property']) {
+                                $valueQuery->addTest('property_id', '=', $propTest['property']);
+                            }
+                            if (empty($filter['exact'])) {
+                                $filter_value = '%' . $filter_value . '%';
+                            }
 
-                        $valueQuery->addTest('txt_datavalue', 'LIKE', $filter_value);
-                        foreach ($vm->find($valueQuery) as $value) {
-                            // prevent doubles
-                            $items[$value->stock_id] = $value->stock;
+                            $valueQuery->addTest('txt_datavalue', 'LIKE', $filter_value);
+                            foreach ($vm->find($valueQuery) as $value) {
+                                // prevent doubles
+                                $items[$value->stock_id] = $value->stock;
+                            }
                         }
                     }
-                }
-                if (count($filters == 1)) {
-                    return $items;
-                }
-                $query->addTest('stock_id',$filter['test'] ? $filter['test'] : 'IN', array_keys($items));
-                break;
+                    if (count($filters == 1)) {
+                        return $items;
+                    }
+                    $query->addTest('stock_id', $filter['test'] ? $filter['test'] : 'IN', array_keys($items));
+                    break;
             }
         }
 

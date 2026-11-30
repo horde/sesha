@@ -1,10 +1,11 @@
 <?php
+
 /**
  * This class is the Stock form that will be responsible for displaying and
  * editing stock entries in the Sesha application.
  *
- * Copyright 2004-2007 Andrew Coleman <mercury@appisolutions.net>
- * Copyright 2004-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Andrew Coleman <mercury@appisolutions.net>
+ * Copyright 2004-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -16,8 +17,8 @@
 
 use Horde\Util\Variables;
 
-class Sesha_Form_Stock extends Horde_Form {
-
+class Sesha_Form_Stock extends Horde_Form
+{
     /**
      * The default constructor for the StockForm class.
      *
@@ -34,16 +35,16 @@ class Sesha_Form_Stock extends Horde_Form {
         $this->addHidden('', 'actionId', 'text', true);
 
         // Prepare the categories
-        $cat = array();
+        $cat = [];
         $categories = $sesha_driver->getCategories();
         foreach ($categories as $c) {
             $cat[$c->category_id] = $c->category;
         }
         // Get the list of selected categories
-        $categoryIds = array();
+        $categoryIds = [];
         $t = $vars->get('category_id');
         if (!is_array($t)) {
-            $t = array($t);
+            $t = [$t];
         }
         $categoryIds = array_merge($categoryIds, $t);
         // The stock ID should only be editable if you are adding a new item;
@@ -63,9 +64,15 @@ class Sesha_Form_Stock extends Horde_Form {
         } else {
             $fieldtype = 'multienum';
         }
-        $categoryVar = $this->addVariable(_("Category"), 'category_id',
-                                           $fieldtype, true, false, null,
-                                           array($cat));
+        $categoryVar = $this->addVariable(
+            _("Category"),
+            'category_id',
+            $fieldtype,
+            true,
+            false,
+            null,
+            [$cat]
+        );
 
         // Set the variables already stored in the Driver, if applicable
         try {
@@ -85,15 +92,22 @@ class Sesha_Form_Stock extends Horde_Form {
                 $fielddesc .= _("Unit: ") . $property->unit;
             }
             $fieldtype   = $property->datatype;
-            $fieldparams = array();
+            $fieldparams = [];
             if (is_array($property->parameters)) {
                 $fieldparams = $property->parameters;
-                if (in_array($fieldtype, array('link', 'enum', 'multienum', 'mlenum', 'radio', 'set', 'sorter'))) {
+                if (in_array($fieldtype, ['link', 'enum', 'multienum', 'mlenum', 'radio', 'set', 'sorter'])) {
                     $fieldparams->values = Sesha::getStringlistArray($fieldparams->values);
                 }
             }
-            $this->addVariable($fieldtitle, $fieldname, $fieldtype,
-                                false, false, $fielddesc, $fieldparams);
+            $this->addVariable(
+                $fieldtitle,
+                $fieldname,
+                $fieldtype,
+                false,
+                false,
+                $fielddesc,
+                $fieldparams
+            );
         }
         $this->addVariable(_("Note"), 'note', 'longtext', false);
 

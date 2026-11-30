@@ -1,9 +1,10 @@
 <?php
+
 /**
  * The Sesha_Entity_ValueMapper class contains all functions related to handling
  * a property's value for a specific stock item in Sesha.
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -19,7 +20,7 @@
  * The Sesha_Entity_ValueMapper class contains all functions related to handling
  * a property's value for a specific stock item in Sesha.
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -43,18 +44,17 @@ class Sesha_Entity_ValueMapper extends Horde_Rdo_Mapper
      * @var array
      * @access protected
      */
-    protected $_lazyRelationships = array(
-        'stock'  => array(
-                'type' => Horde_Rdo::ONE_TO_ONE,
-                'foreignKey' => 'stock_id',
-                'mapper' => 'Sesha_Entity_StockMapper'
-                ),
-        'property'  => array(
-                'type' => Horde_Rdo::ONE_TO_ONE,
-                'foreignKey' => 'property_id',
-                'mapper' => 'Sesha_Entity_PropertyMapper'
-                ),
-            );
+    protected $_lazyRelationships = [
+        'stock'  => [
+            'type' => Horde_Rdo::ONE_TO_ONE,
+            'foreignKey' => 'stock_id',
+            'mapper' => 'Sesha_Entity_StockMapper',
+        ],
+        'property'  => [
+            'type' => Horde_Rdo::ONE_TO_ONE,
+            'foreignKey' => 'property_id',
+            'mapper' => 'Sesha_Entity_PropertyMapper',
+        ],
+    ];
 
 }
-

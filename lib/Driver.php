@@ -1,9 +1,10 @@
 <?php
+
 /**
  * This is the base Driver class for the Sesha application.
  *
- * Copyright 2004-2007 Andrew Coleman <mercury@appisolutions.net>
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Andrew Coleman <mercury@appisolutions.net>
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -23,7 +24,7 @@ abstract class Sesha_Driver
      */
     protected $_stock;
 
-    public function __construct($params = array())
+    public function __construct($params = [])
     {
         $this->_params = $params;
     }
@@ -88,7 +89,7 @@ abstract class Sesha_Driver
      *                               all categories are returned
      * @return array  The list of matching categories
      */
-    abstract public function getCategories($stock_id = null, array $category_ids = null);
+    abstract public function getCategories($stock_id = null, ?array $category_ids = null);
 
     /**
      * This will find all the available properties matching a specified IDs.
@@ -99,7 +100,7 @@ abstract class Sesha_Driver
      * @return array  matching properties on success
      * @throws Sesha_Exception
      */
-    abstract public function getProperties($property_ids = array());
+    abstract public function getProperties($property_ids = []);
 
     /**
      * Finds the first matching property for a specified property ID.
@@ -185,7 +186,7 @@ abstract class Sesha_Driver
      * @return mixed  An array of properties on success
      * @throws Sesha_Exception
      */
-    abstract public function getPropertiesForCategories($categories = array());
+    abstract public function getPropertiesForCategories($categories = []);
 
     /**
      * Updates a category with a set of properties.
@@ -195,7 +196,7 @@ abstract class Sesha_Driver
      *
      * @throws Sesha_Exception
      */
-    abstract public function setPropertiesForCategory($category_id, $properties = array());
+    abstract public function setPropertiesForCategory($category_id, $properties = []);
 
     /**
      * Removes all properties for a specified category.
@@ -239,7 +240,7 @@ abstract class Sesha_Driver
      * @return integer  the number of categories removed
      * @throws Sesha_Exception
      */
-    abstract public function clearPropertiesForStock($stock_id, $categories = array());
+    abstract public function clearPropertiesForStock($stock_id, $categories = []);
 
     /**
      * Updates the set of properties for a particular stock item.
@@ -249,7 +250,7 @@ abstract class Sesha_Driver
      *
      * @throws Sesha_Exception
      */
-    abstract public function updatePropertiesForStock($stock_id, $properties = array());
+    abstract public function updatePropertiesForStock($stock_id, $properties = []);
 
     /**
      * Updates the set of categories for a specified stock item.
@@ -258,7 +259,7 @@ abstract class Sesha_Driver
      * @param array $categories  The array of categories to change.
      *
      */
-    abstract public function updateCategoriesForStock($stock_id, $categories = array());
+    abstract public function updateCategoriesForStock($stock_id, $categories = []);
 
 
     /**
@@ -269,6 +270,6 @@ abstract class Sesha_Driver
      *                  mixed  value (string fore note, stock_name)
      * @return array  List of Stock items
      */
-    abstract public function findStock($filters = array());
+    abstract public function findStock($filters = []);
 
 }

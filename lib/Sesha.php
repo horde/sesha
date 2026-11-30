@@ -1,9 +1,10 @@
 <?php
+
 /**
  * This is the base Sesha class.
  *
- * Copyright 2004-2007 Andrew Coleman <mercury@appisolutions.net>
- * Copyright 2007-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Andrew Coleman <mercury@appisolutions.net>
+ * Copyright 2007-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -14,22 +15,22 @@
 class Sesha
 {
     /** Sort by stock id. */
-    const SORT_STOCKID = 100;
+    public const SORT_STOCKID = 100;
     /** Sort by stock name. */
-    const SORT_NAME = 101;
+    public const SORT_NAME = 101;
     /** Sort by stock note. */
-    const SORT_NOTE = 102;
+    public const SORT_NOTE = 102;
     /** Sort in ascending order. */
-    const SORT_ASCEND = 0;
+    public const SORT_ASCEND = 0;
     /** Sort in descending order. */
-    const SORT_DESCEND = 1;
+    public const SORT_DESCEND = 1;
 
     // Search Field Constants
 
-    const SEARCH_ID = 1;
-    const SEARCH_NAME = 2;
-    const SEARCH_NOTE = 4;
-    const SEARCH_PROPERTY = 8;
+    public const SEARCH_ID = 1;
+    public const SEARCH_NAME = 2;
+    public const SEARCH_NOTE = 4;
+    public const SEARCH_PROPERTY = 8;
 
     /**
      * This function will return the list of available categories.
@@ -73,7 +74,9 @@ class Sesha
      */
     protected function _sortByStockID($a, $b)
     {
-        if ($a['stock_id'] == $b['stock_id']) return 0;
+        if ($a['stock_id'] == $b['stock_id']) {
+            return 0;
+        }
         return ($a['stock_id'] > $b['stock_id']) ? 1 : -1;
     }
 
@@ -88,7 +91,9 @@ class Sesha
      */
     protected function _rsortByStockID($a, $b)
     {
-        if ($a['stock_id'] == $b['stock_id']) return 0;
+        if ($a['stock_id'] == $b['stock_id']) {
+            return 0;
+        }
         return ($a['stock_id'] > $b['stock_id']) ? -1 : 1;
     }
 
@@ -103,7 +108,9 @@ class Sesha
      */
     protected function _sortByName($a, $b)
     {
-        if ($a['stock_name'] == $b['stock_name']) return 0;
+        if ($a['stock_name'] == $b['stock_name']) {
+            return 0;
+        }
         return ($a['stock_name'] > $b['stock_name']) ? 1 : -1;
     }
 
@@ -118,7 +125,9 @@ class Sesha
      */
     protected function _rsortByName($a, $b)
     {
-        if ($a['stock_name'] == $b['stock_name']) return 0;
+        if ($a['stock_name'] == $b['stock_name']) {
+            return 0;
+        }
         return ($a['stock_name'] > $b['stock_name']) ? -1 : 1;
     }
 
@@ -133,7 +142,9 @@ class Sesha
      */
     protected function _sortByProperty($a, $b)
     {
-        if ($a[$GLOBALS['_sort_property']] == $b[$GLOBALS['_sort_property']]) return 0;
+        if ($a[$GLOBALS['_sort_property']] == $b[$GLOBALS['_sort_property']]) {
+            return 0;
+        }
         return ($a[$GLOBALS['_sort_property']] > $b[$GLOBALS['_sort_property']]) ? 1 : -1;
     }
 
@@ -148,7 +159,9 @@ class Sesha
      */
     protected function _rsortByProperty($a, $b)
     {
-        if ($a[$GLOBALS['_sort_property']] == $b[$GLOBALS['_sort_property']]) return 0;
+        if ($a[$GLOBALS['_sort_property']] == $b[$GLOBALS['_sort_property']]) {
+            return 0;
+        }
         return ($a[$GLOBALS['_sort_property']] > $b[$GLOBALS['_sort_property']]) ? -1 : 1;
     }
 
@@ -163,7 +176,9 @@ class Sesha
      */
     protected function _sortByNote($a, $b)
     {
-        if ($a['note'] == $b['note']) return 0;
+        if ($a['note'] == $b['note']) {
+            return 0;
+        }
         return ($a['note'] > $b['note']) ? 1 : -1;
     }
 
@@ -178,7 +193,9 @@ class Sesha
      */
     protected function _rsortByNote($a, $b)
     {
-        if ($a['note'] == $b['note']) return 0;
+        if ($a['note'] == $b['note']) {
+            return 0;
+        }
         return ($a['note'] > $b['note']) ? -1 : 1;
     }
 

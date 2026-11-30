@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the Rdo backend driver.
  *
@@ -9,16 +10,16 @@
  * @subpackage UnitTests
  * @author     Ralf Lang <ralf.lang@ralf-lang.de>
  * @link       http://www.horde.org/apps/sesha
+ * @coversNothing
  */
 class Sesha_Unit_Driver_RdoTest extends Sesha_TestCase
 {
-
     protected function setUp()
     {
         self::$db->delete("DELETE FROM sesha_categories");
-        $categoryAddSql = 'INSERT INTO sesha_categories' .
-               ' (category, description, priority)' .
-               ' VALUES ("books", "Book inventory", "3")';
+        $categoryAddSql = 'INSERT INTO sesha_categories'
+               . ' (category, description, priority)'
+               . ' VALUES ("books", "Book inventory", "3")';
 
         self::$db->insert($categoryAddSql);
     }
@@ -29,16 +30,18 @@ class Sesha_Unit_Driver_RdoTest extends Sesha_TestCase
         $this->assertInstanceOf('Sesha_Driver', $driver);
     }
 
-    public function testCategoryExists() {
+    public function testCategoryExists()
+    {
         $this->assertTrue(self::$driver->categoryExists('books'));
     }
 
-    public function testAddCategory() {
-        $category = array( 'category' => 'fish',
+    public function testAddCategory()
+    {
+        $category = [ 'category' => 'fish',
             'description' => 'Frutti di mare',
-            'priority' => '2'
-        );
-        $this->assertInstanceOf('Sesha_Entity_Category',self::$driver->addCategory($category));
+            'priority' => '2',
+        ];
+        $this->assertInstanceOf('Sesha_Entity_Category', self::$driver->addCategory($category));
     }
 
 }

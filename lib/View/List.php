@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Sesha_View_List class wraps the list view logic to keep the client pages
  * simple.
@@ -10,7 +11,7 @@
  * - shownProperties: (array) The list of property objects to use.
  * - shownStock: (array) The stock display matrix
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -33,41 +34,43 @@ class Sesha_View_List extends Sesha_View_Base
         }
         $this->selectedCategories = is_array($config['selectedCategories'])
             ? $config['selectedCategories']
-            : array($config['selectedCategories']);
+            : [$config['selectedCategories']];
         if (empty($this->selectedCategories[0])) {
             array_shift($this->selectedCategories);
         }
         $this->shownProperties = $this->properties($config['propertyIds']);
-        $this->columnHeaders = $this->columnHeaders($config['sortDir'],
-                                                    $config['sortBy']);
+        $this->columnHeaders = $this->columnHeaders(
+            $config['sortDir'],
+            $config['sortBy']
+        );
 
-        $filters = array();
+        $filters = [];
         if (!empty($this->selectedCategories)) {
-            $filters[] = array('type' => 'categories',
-                               'value' => $this->selectedCategories,
-                               'exact' => $config['exact']);
+            $filters[] = ['type' => 'categories',
+                'value' => $this->selectedCategories,
+                'exact' => $config['exact']];
         }
         if (!empty($config['loc'])) {
             if (in_array(Sesha::SEARCH_ID, $config['loc'])) {
-                $filters[] = array('type' => 'stock_id',
-                                   'exact' => $config['exact'],
-                                   'value' => $config['what']);
+                $filters[] = ['type' => 'stock_id',
+                    'exact' => $config['exact'],
+                    'value' => $config['what']];
             }
             if (in_array(Sesha::SEARCH_NAME, $config['loc'])) {
-                $filters[] = array('type' => 'stock_name',
-                                   'exact' => $config['exact'],
-                                   'value' => $config['what']);
+                $filters[] = ['type' => 'stock_name',
+                    'exact' => $config['exact'],
+                    'value' => $config['what']];
             }
             if (in_array(Sesha::SEARCH_NOTE, $config['loc'])) {
-                $filters[] = array('type' => 'note',
-                                   'exact' => $config['exact'],
-                                   'value' => $config['what']);
+                $filters[] = ['type' => 'note',
+                    'exact' => $config['exact'],
+                    'value' => $config['what']];
             }
             if (in_array(Sesha::SEARCH_PROPERTY, $config['loc'])) {
-                $filters[] = array(
+                $filters[] = [
                     'type' => 'values',
                     'exact' => $config['exact'],
-                    'value' => array(array('values' => array($config['what']))));
+                    'value' => [['values' => [$config['what']]]]];
             }
         }
         $this->shownStock = $this->stock($filters);
@@ -93,42 +96,42 @@ class Sesha_View_List extends Sesha_View_Base
         $prefs_url = Horde::url($GLOBALS['registry']->get('webroot', 'horde') . '/services/prefs/', true);
         $sortdirclass = $sortdir ? 'sortup' : 'sortdown';
         $baseurl = Horde::url('list.php');
-        $column_headers = array(
-            array('id' => 's' . Sesha::SORT_STOCKID,
+        $column_headers = [
+            ['id' => 's' . Sesha::SORT_STOCKID,
                 'class' => $sortby == Sesha::SORT_STOCKID ? ' class="' . $sortdirclass . '"' : '',
                 'link' => Horde::link($baseurl->copy()->add('sortby', Sesha::SORT_STOCKID), _("Sort by stock ID"), 'sortlink') . _("Stock ID") . '</a>',
-                'width' => ' width="5%"'),
-            array('id' => 's' . Sesha::SORT_NAME,
+                'width' => ' width="5%"'],
+            ['id' => 's' . Sesha::SORT_NAME,
                 'class' => $sortby == Sesha::SORT_NAME ? ' class="' . $sortdirclass . '"' : '',
                 'link' => Horde::link($baseurl->copy()->add('sortby', Sesha::SORT_NAME), _("Sort by item name"), 'sortlink') . _("Item Name") . '</a>',
-                'width' => '')
-        );
+                'width' => ''],
+        ];
         foreach ($this->shownProperties as $property) {
-            $column_headers[] = array(
+            $column_headers[] = [
                 'id' => 'sp' . $property->property_id,
                 'class' => $sortby == 'p' . $property->property_id ? ' class="' . $sortdirclass . '"' : '',
                 'link' => Horde::link($baseurl->copy()->add('sortby', 'p' . $property->property_id), sprintf(_("Sort by %s"), htmlspecialchars($property->property)), 'sortlink') . htmlspecialchars($property->property) . '</a>',
                 'width' => '',
-            );
+            ];
         }
-        $column_headers[] = array(
+        $column_headers[] = [
             'id' => 's' . Sesha::SORT_NOTE,
             'class' => $sortby == Sesha::SORT_NOTE ? ' class="' . $sortdirclass . '"' : '',
             'link' => Horde::link($baseurl->copy()->add('sortby', Sesha::SORT_NOTE), _("Sort by note"), 'sortlink') . _("Note") . '</a>',
             'width' => '',
-        );
+        ];
         return $column_headers;
     }
 
     /**
      * Returns the list of property objects to display.
      */
-    protected function properties($propertyIds = array())
+    protected function properties($propertyIds = [])
     {
         if (empty($propertyIds)) {
             /* The driver understands an empty filter as "all" but if none are
              * selected, we want none. */
-            return array();
+            return [];
         }
         try {
             return $GLOBALS['injector']
@@ -136,14 +139,14 @@ class Sesha_View_List extends Sesha_View_Base
                 ->create()
                 ->getProperties($propertyIds);
         } catch (Sesha_Exception $e) {
-            return array();
+            return [];
         }
     }
 
     /**
      * Returns the items which match the category or search criteria.
      */
-    protected function stock($filters = array())
+    protected function stock($filters = [])
     {
         $driver = $GLOBALS['injector']
             ->getInstance('Sesha_Factory_Driver')
@@ -152,67 +155,77 @@ class Sesha_View_List extends Sesha_View_Base
         // Get the inventory
         $stock = $driver->findStock($filters);
         $isAdminEdit = Sesha::isAdmin(Horde_Perms::EDIT);
+        /**
+         * ARCHITECTURE VIOLATION: Using deprecated Horde::img()
+         * @deprecated Use Horde_Themes_Image::tag() instead
+         * @see Horde_Deprecated::img()
+         */
         $itemEditImg = Horde::img('edit.png', _("Edit Item"));
         $isAdminDelete = Sesha::isAdmin(Horde_Perms::DELETE);
+        /**
+         * ARCHITECTURE VIOLATION: Using deprecated Horde::img()
+         * @deprecated Use Horde_Themes_Image::tag() instead
+         * @see Horde_Deprecated::img()
+         */
         $adminDeleteImg = Horde::img('delete.png', _("Delete Item"));
         $stock_url = Horde::url('stock.php');
-        $items = array();
+        $items = [];
 
         foreach ($stock as $item) {
             $url = $stock_url->add('stock_id', $item->stock_id);
-            $columns = array();
+            $columns = [];
 
             // icons
             $icons = '';
             if ($isAdminEdit) {
                 $icons .= $url->copy()
                     ->add('actionId', 'update_stock')
-                    ->link(array('title' => _("Edit Item")))
+                    ->link(['title' => _("Edit Item")])
                     . $itemEditImg . '</a>';
             }
             if ($isAdminDelete) {
                 $icons .= $url->copy()
                     ->add('actionId', 'remove_stock')
-                    ->link(array('title' => _("Delete Item")))
+                    ->link(['title' => _("Delete Item")])
                     . $adminDeleteImg . '</a>';
             }
-            $columns[] = array('class' => ' class="nowrap"',
-                               'column' => $icons);
+            $columns[] = ['class' => ' class="nowrap"',
+                'column' => $icons];
 
             // stock_id
-            $columns[] = array(
+            $columns[] = [
                 'class' => '',
                 'column' => $url->copy()
                     ->add('actionId', 'view_stock')
-                    ->link(array('title' => _("View Item")))
-                    . htmlspecialchars($item->stock_id) . '</a>');
+                    ->link(['title' => _("View Item")])
+                    . htmlspecialchars($item->stock_id) . '</a>'];
 
             // name
-            $columns[] = array(
+            $columns[] = [
                 'class' => '',
                 'column' => $url->copy()
                     ->add('actionId', 'view_stock')
-                    ->link(array('title' => _("View Item")))
-                    . htmlspecialchars($item->stock_name) . '</a>');
+                    ->link(['title' => _("View Item")])
+                    . htmlspecialchars($item->stock_name) . '</a>'];
 
             // properties
             foreach ($this->shownProperties as $property) {
                 $value = $item->getValue($property);
-                $columns[] = array(
+                $columns[] = [
                     'class' => '',
                     'column' => $value
                         ? htmlspecialchars($value->getDataValue())
-                        : '&nbsp;');
+                        : '&nbsp;'];
             }
 
             // note
-            $columns[] = array(
+            $columns[] = [
                 'class' => '',
                 'column' => $item->note
                     ? htmlspecialchars($item->note)
-                    : '&nbsp;');
+                    : '&nbsp;'];
 
-            $items[] = array('columns' => $columns);
+            $items[] = ['columns' => $columns];
         }
 
         return $items;

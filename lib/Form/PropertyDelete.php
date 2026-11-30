@@ -1,6 +1,7 @@
 <?php
+
 /**
- * Copyright 2004-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.php.
@@ -16,13 +17,13 @@ class Sesha_Form_PropertyDelete extends Horde_Form
         parent::__construct($vars);
 
         $this->appendButtons(_("Delete Property"));
-        $params = array('yes' => _("Yes"),
-                        'no' => _("No"));
+        $params = ['yes' => _("Yes"),
+            'no' => _("No")];
         $desc = _("Really delete this property?");
 
-        $this->addHidden('', 'actionID', 'text', false, false, null, array('delete_property'));
+        $this->addHidden('', 'actionID', 'text', false, false, null, ['delete_property']);
         $this->addHidden('', 'property_id', 'text', false, false, null);
-        $this->addVariable(_("Confirm"), 'confirm', 'enum', true, false, $desc, array($params));
+        $this->addVariable(_("Confirm"), 'confirm', 'enum', true, false, $desc, [$params]);
     }
 
 }

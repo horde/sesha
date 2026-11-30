@@ -1,9 +1,10 @@
 <?php
+
 /**
  * The Sesha_Entity_PropertyMapper class contains all functions related to handling
  * property mapping in Sesha.
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -19,7 +20,7 @@
  * The Sesha_Entity_PropertyMapper class contains all functions related to handling
  * property mapping in Sesha.
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -43,19 +44,19 @@ class Sesha_Entity_PropertyMapper extends Horde_Rdo_Mapper
      * @var array
      * @access protected
      */
-    protected $_lazyRelationships = array(
-       'categories' => array('type' => Horde_Rdo::MANY_TO_MANY,
-                        'mapper' => 'Sesha_Entity_CategoryMapper',
-                        'through' => 'sesha_relations'),
-       'values' => array('type' => Horde_Rdo::ONE_TO_MANY,
-                        'mapper' => 'Sesha_Entity_ValueMapper',
-                        'foreignKey' => 'property_id',
-                        ),
-        );
+    protected $_lazyRelationships = [
+        'categories' => ['type' => Horde_Rdo::MANY_TO_MANY,
+            'mapper' => 'Sesha_Entity_CategoryMapper',
+            'through' => 'sesha_relations'],
+        'values' => ['type' => Horde_Rdo::ONE_TO_MANY,
+            'mapper' => 'Sesha_Entity_ValueMapper',
+            'foreignKey' => 'property_id',
+        ],
+    ];
 
     /**
      * Creates a property definition in the backend.
-     * This wraps folding of the 'parameters' structure 
+     * This wraps folding of the 'parameters' structure
      *
      * @param array $property  An array with the property definition.
      *                         Keys may be
@@ -74,9 +75,10 @@ class Sesha_Entity_PropertyMapper extends Horde_Rdo_Mapper
         if (!is_string($property['parameters'])) {
             $property['parameters'] = serialize($property['parameters']);
         }
-        if (array_key_exists('property_id', $property) &&
-            $property['property_id'] == null)
+        if (array_key_exists('property_id', $property)
+            && $property['property_id'] == null) {
             unset($property['property_id']);
+        }
         return parent::create($property);
     }
 
@@ -115,4 +117,3 @@ class Sesha_Entity_PropertyMapper extends Horde_Rdo_Mapper
         return parent::delete($object);
     }
 }
-

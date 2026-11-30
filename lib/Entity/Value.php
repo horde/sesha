@@ -1,4 +1,5 @@
 <?php
+
 /**
  * A Sesha_Entity_Value is an object representing the value(s) for a property
  * in the context of a specific inventory item.
@@ -20,28 +21,28 @@ class Sesha_Entity_Value extends Horde_Rdo_Base
         /* These field-specific handlers should better be delegated to field
          * definitions. */
         switch ($this->property->datatype) {
-        case 'date':
-        case 'datetime':
-        case 'hourminutesecond':
-        case 'monthdayyear':
-        case 'monthyear':
-        case 'time':
-            if (strval(intval($this->txt_datavalue)) === $this->txt_datavalue) {
-                return new Horde_Date($this->txt_datavalue);
-            }
-            $dt = new Horde_Date;
-            foreach (Horde_Serialize::unserialize($this->txt_datavalue, Horde_Serialize::BASIC) as $marker => $content) {
-                if (strlen($content)) {
-                    $dt->$marker = $content;
+            case 'date':
+            case 'datetime':
+            case 'hourminutesecond':
+            case 'monthdayyear':
+            case 'monthyear':
+            case 'time':
+                if (strval(intval($this->txt_datavalue)) === $this->txt_datavalue) {
+                    return new Horde_Date($this->txt_datavalue);
                 }
-            }
-            return $dt;
+                $dt = new Horde_Date();
+                foreach (Horde_Serialize::unserialize($this->txt_datavalue, Horde_Serialize::BASIC) as $marker => $content) {
+                    if (strlen($content)) {
+                        $dt->$marker = $content;
+                    }
+                }
+                return $dt;
 
-        case 'image':
-            return array('hash' => $this->txt_datavalue);
+            case 'image':
+                return ['hash' => $this->txt_datavalue];
 
-        default:
-            return $this->txt_datavalue;
+            default:
+                return $this->txt_datavalue;
         }
     }
 
@@ -56,30 +57,29 @@ class Sesha_Entity_Value extends Horde_Rdo_Base
         /* These field-specific handlers should better be delegated to field
          * definitions. */
         switch ($this->property->datatype) {
-        case 'date':
-        case 'datetime':
-        case 'hourminutesecond':
-        case 'monthdayyear':
-        case 'monthyear':
-        case 'time':
-            if (is_array($value)) {
-                // Directly passing the array makes funny breakage :(
-                $dt = new Horde_Date();
-                foreach ($value as $marker => $content) {
-                    if (strlen($content)) {
-                        $dt->$marker = $content;
+            case 'date':
+            case 'datetime':
+            case 'hourminutesecond':
+            case 'monthdayyear':
+            case 'monthyear':
+            case 'time':
+                if (is_array($value)) {
+                    // Directly passing the array makes funny breakage :(
+                    $dt = new Horde_Date();
+                    foreach ($value as $marker => $content) {
+                        if (strlen($content)) {
+                            $dt->$marker = $content;
+                        }
                     }
+                    $value = $dt->datestamp();
                 }
-                $value = $dt->datestamp();
-            }
-            break;
+                break;
 
-        case 'image':
-            $value = $value['hash'];
-            break;
+            case 'image':
+                $value = $value['hash'];
+                break;
         }
 
         return $this->txt_datavalue = $value;
     }
 }
-

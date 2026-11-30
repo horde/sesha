@@ -1,8 +1,9 @@
 <?php
+
 /**
  * Sesha external API interface.
  *
- * Copyright 2003-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Horde LLC (http://www.horde.org/)
  *
  * This file defines Sesha's external API interface. Other applications can
  * interact with Sesha through this API.
@@ -15,14 +16,13 @@ use Horde\Sesha\SeshaConfig;
 
 class Sesha_Api extends Horde_Registry_Api
 {
-
     /**
      * List categories as ticket queues
      * @return array  a list of ticket queues with category id as key and category caption as value
      */
     public function listQueues()
     {
-        $queues = array();
+        $queues = [];
         $categories = $GLOBALS['backend']->getCategories();
         foreach ($categories as $category) {
             $queues[$category->category_id] = $category->category;
@@ -43,13 +43,13 @@ class Sesha_Api extends Horde_Registry_Api
         $category = $GLOBALS['backend']->getCategory($queue_id);
         $config = $instance->get('SeshaConfig');
 
-        return array('id' => $queue_id,
-                    'name' => $category->category,
-                    'description' => $category->description,
-                    'link' => Horde::applicationUrl('list.php', true)->add('display_category', $queue_id - 1)->setRaw(true),
-                    'subjectlist' => $config->get('tickets.subjects'),
-                    'versioned' => $registry->hasMethod('tickets/listVersions') == $registry->getApp(),
-                    'readonly' => true);
+        return ['id' => $queue_id,
+            'name' => $category->category,
+            'description' => $category->description,
+            'link' => Horde::applicationUrl('list.php', true)->add('display_category', $queue_id - 1)->setRaw(true),
+            'subjectlist' => $config->get('tickets.subjects'),
+            'versioned' => $registry->hasMethod('tickets/listVersions') == $registry->getApp(),
+            'readonly' => true];
     }
 
     /**
@@ -59,13 +59,13 @@ class Sesha_Api extends Horde_Registry_Api
      */
     public function listVersions($queue_id)
     {
-        $inventory = $GLOBALS['backend']->findStock(array('categories' => $queue_id));
-        $versions = array();
+        $inventory = $GLOBALS['backend']->findStock(['categories' => $queue_id]);
+        $versions = [];
         foreach ($inventory as $item) {
-            $versions[] = array('id' => $item->stock_id,
-                                'name' => $item->stock_name,
-                                'description' => $item->note,
-                                'readonly' => true);
+            $versions[] = ['id' => $item->stock_id,
+                'name' => $item->stock_name,
+                'description' => $item->note,
+                'readonly' => true];
         }
         Horde_Array::arraySort($versions, 'name', 0, false);
 
@@ -80,10 +80,10 @@ class Sesha_Api extends Horde_Registry_Api
     public function getVersionDetails($version_id)
     {
         $item = $GLOBALS['backend']->fetch($version_id);
-        return array('id' => $version_id,
-                    'name' => $item->stock_name,
-                    'description' => $item->note,
-                    'link' => Horde::applicationUrl('stock.php', true)->add(array('stock_id' => $version_id, 'actionId' => 'view_stock'))->setRaw(true),
-                    'readonly' => true);
+        return ['id' => $version_id,
+            'name' => $item->stock_name,
+            'description' => $item->note,
+            'link' => Horde::applicationUrl('stock.php', true)->add(['stock_id' => $version_id, 'actionId' => 'view_stock'])->setRaw(true),
+            'readonly' => true];
     }
 }

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * Adds autoincrement flags
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -10,7 +11,7 @@
  * @author   Ian Roth <iron_hat@hotmail.com>
  * @category Horde
  * @license  http://www.horde.org/licenses/gpl GPL
- * @package  Sesha 
+ * @package  Sesha
  */
 class SeshaUpgradeAutoIncrement extends Horde_Db_Migration_Base
 {
@@ -42,10 +43,10 @@ class SeshaUpgradeAutoIncrement extends Horde_Db_Migration_Base
      */
     public function down()
     {
-        $this->changeColumn('sesha_inventory', 'stock_id', 'integer', array('null' => false));
-        $this->changeColumn('sesha_categories', 'category_id', 'integer', array('null' => false));
-        $this->changeColumn('sesha_properties', 'property_id', 'integer', array('null' => false));
-        $this->changeColumn('sesha_inventory_properties', 'attribute_id', 'integer', array('null' => false));
+        $this->changeColumn('sesha_inventory', 'stock_id', 'integer', ['null' => false]);
+        $this->changeColumn('sesha_categories', 'category_id', 'integer', ['null' => false]);
+        $this->changeColumn('sesha_properties', 'property_id', 'integer', ['null' => false]);
+        $this->changeColumn('sesha_inventory_properties', 'attribute_id', 'integer', ['null' => false]);
     }
 
 }

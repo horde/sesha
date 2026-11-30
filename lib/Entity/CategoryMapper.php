@@ -1,9 +1,10 @@
 <?php
+
 /**
  * The Sesha_Entity_CategoryMapper class contains all functions related to handling
  * category mapping in Sesha.
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -19,7 +20,7 @@
  * The Sesha_Entity_CategoryMapper class contains all functions related to handling
  * category mapping in Sesha.
  *
- * Copyright 2012-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2012-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (GPL). If you
  * did not receive this file, see http://www.horde.org/licenses/gpl.
@@ -43,14 +44,13 @@ class Sesha_Entity_CategoryMapper extends Horde_Rdo_Mapper
      * @var array
      * @access protected
      */
-    protected $_lazyRelationships = array(
-       'properties' => array('type' => Horde_Rdo::MANY_TO_MANY,
-                            'mapper' => 'Sesha_Entity_PropertyMapper',
-                            'through' => 'sesha_relations'),
-       'stock' => array('type' => Horde_Rdo::MANY_TO_MANY,
-                        'mapper' => 'Sesha_Entity_StockMapper',
-                        'through' => 'sesha_inventory_categories')
-        );
+    protected $_lazyRelationships = [
+        'properties' => ['type' => Horde_Rdo::MANY_TO_MANY,
+            'mapper' => 'Sesha_Entity_PropertyMapper',
+            'through' => 'sesha_relations'],
+        'stock' => ['type' => Horde_Rdo::MANY_TO_MANY,
+            'mapper' => 'Sesha_Entity_StockMapper',
+            'through' => 'sesha_inventory_categories'],
+    ];
 
 }
-

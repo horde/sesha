@@ -1,16 +1,20 @@
 <div class="header">
  <span class="smallheader" style="float:right">
-  <?php echo $this->count ?>
+  <?php use Horde\Util\Util;
+
+  echo $this->count ?>
  </span>
  <?php echo $this->header ?>
 </div>
 <div id="category-select">
 <form action="" method="get" name="stockcategoriesmenu">
- <?php echo Horde_Util::formInput() ?>
+ <?php echo Util::formInput() ?>
  <select name="category_id" onchange="document.stockcategoriesmenu.submit()">
   <option value=""><?php echo _("Show Category:"); ?></option>
 <?php foreach ($this->allCategories() as $category): ?>
-  <option value="<?php echo $category->category_id ?>"<?php if (in_array($category->category_id, $this->selectedCategories)) echo ' selected="selected"' ?>><?php echo $category->category ?></option>
+  <option value="<?php echo $category->category_id ?>"<?php if (in_array($category->category_id, $this->selectedCategories)) {
+      echo ' selected="selected"';
+  } ?>><?php echo $category->category ?></option>
 <?php endforeach ?>
  </select> <?php echo $this->backToList ?>
 </form>
