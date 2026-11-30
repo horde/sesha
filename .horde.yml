@@ -12,7 +12,7 @@ authors:
   - name: Jan Schneider
     user: jan
     email: jan@horde.org
-    active: true
+    active: false
     role: lead
   - name: Ralf Lang
     user: rlang
@@ -21,7 +21,7 @@ authors:
     role: lead
 version:
   release: 2.1.0-alpha
-  api: 1.0.0
+  api: 2.0.0
 state:
   release: alpha
   api: beta
@@ -30,7 +30,7 @@ license:
   uri: http://www.horde.org/licenses/gpl
 dependencies:
   required:
-    php: ^7.4 || ^8
+    php: ^8.3
     composer:
       horde/horde: ^6
       horde/auth: ^3
@@ -47,3 +47,6 @@ autoload:
   psr-4:
     Horde\Sesha\: src/
 vendor: horde
+keywords:
+  - inventory
+
