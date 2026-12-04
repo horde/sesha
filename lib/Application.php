@@ -42,7 +42,7 @@ class Sesha_Application extends Horde_Registry_Application
      *
      * @var string
      */
-    public $version = '2.0.0-RC1';
+    public $version = '2.0.0-RC2';
 
     /**
      * Explicitly sets which class to highlight in the sidebar
